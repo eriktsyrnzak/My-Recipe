@@ -1,0 +1,19 @@
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+}
+.heading {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 28px;
+}
+.empty {
+  color: #555;
+}
