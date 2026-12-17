@@ -27,7 +27,6 @@ export function useFetch(path) {
 
   const refetch = useCallback(() => setReloadKey((k) => k + 1), []);
 
-  // поки результат не для поточного path, значить іде завантаження
   const loading = result.path !== path;
 
   return {

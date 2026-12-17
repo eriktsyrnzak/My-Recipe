@@ -9,4 +9,10 @@ export default defineConfig({
     setupFiles: './src/setupTests.js',
     exclude: ['e2e/**', 'node_modules/**'],
   },
+  coverage: {
+    provider: 'v8',
+    reporter: ['text', 'html'],
+    include: ['src/**/*.{js,jsx}'],
+    exclude: ['src/main.jsx', 'src/**/*.test.{js,jsx}', 'src/setupTests.js', '**/*.css'],
+  },
 });

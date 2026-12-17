@@ -31,7 +31,6 @@ export default function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
-  // при вході (і при відкритті сторінки) підтягуємо збережене й оцінки з сервера
   useEffect(() => {
     if (!email) return;
     let ignore = false;
@@ -42,7 +41,6 @@ export default function AuthProvider({ children }) {
       })
       .catch((e) => {
         if (ignore) return;
-        // токен недійсний або відсутній → виходимо
         if (/авторизац|токен/i.test(e.message)) logout();
         else setError(e.message);
       });
@@ -91,7 +89,6 @@ export default function AuthProvider({ children }) {
     [email]
   );
 
-  // дані показуємо лише якщо вони належать поточному користувачу
   const mine = data.email === email;
   const savedIds = mine ? data.saved : [];
   const myRatings = mine ? data.ratings : {};
