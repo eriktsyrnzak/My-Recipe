@@ -1,0 +1,20 @@
+.wrap {
+  display: inline-flex;
+}
+.star {
+  border: 0;
+  background: none;
+  font-size: 26px;
+  line-height: 1;
+  color: #777;
+  cursor: pointer;
+}
+.on {
+  color: #f5d90a;
+}
+.wrap:hover .star {
+  color: #f5d90a;
+}
+.star:hover ~ .star {
+  color: #777;
+}
