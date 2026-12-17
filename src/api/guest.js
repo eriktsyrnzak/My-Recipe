@@ -1,18 +1,22 @@
-import { recipes } from '../data/recipes.js';
+const BASE_URL = 'http://localhost:3000/api';
 
-const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+export async function request(path, { method = 'GET', body, signal } = {}) {
+  const token = localStorage.getItem('token');
 
-export async function request(path, { method = 'GET', body } = {}) {
-  await delay(300); // імітація запиту до сервера
+  const res = await fetch(`${BASE_URL}${path}`, {
+    method,
+    signal,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token && { Authorization: `Bearer ${token}` }),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
 
-  if (path === '/recipes' && method === 'GET') return recipes;
-
-  if (path === '/auth/login' && method === 'POST') {
-    if (!body?.email?.trim() || !body?.password) {
-      throw new Error('Введіть email і пароль');
-    }
-    return { user: { email: body.email.trim() } };
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message || `Помилка ${res.status}`);
   }
 
-  throw new Error(`Маршрут ${method} ${path} не знайдено`);
+  return res.status === 204 ? null : res.json();
 }

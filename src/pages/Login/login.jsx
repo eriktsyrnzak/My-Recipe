@@ -15,11 +15,12 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const { user } = await mutate({ email, password });
-      login(user.email);
+      const { user, token } = await mutate({ email, password });
+      localStorage.setItem('token', token);
+      login(user);
       navigate(location.state?.from ?? '/', { replace: true });
     } catch {
-      // текст помилки вже є в error з хука usePost
+      // Помилка вже оброблена у хуку usePost (стан error)
     }
   };
 
@@ -57,7 +58,9 @@ export default function Login() {
           <button type="submit" className={styles.button} disabled={loading}>
             {loading ? 'Вхід...' : 'Sign In'}
           </button>
-          <span className={styles.small}>register</span>
+          <Link to="/register" className={styles.small}>
+            register
+          </Link>
         </div>
 
         <Link to="/" className={styles.back}>
